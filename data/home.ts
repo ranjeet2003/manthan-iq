@@ -1,4 +1,4 @@
-import type { Feature } from "@/lib/types";
+import type { Feature, PracticeQuestion } from "@/lib/types";
 
 /** Homepage copy shared by "/" and "/v1". */
 export const reasons: Feature[] = [
@@ -49,5 +49,32 @@ export const steps = [
     title: "सीखें, अभ्यास करें, सुधार करें",
     detail: "नियमित कक्षाएँ, डेली क्विज़ और टेस्ट सीरीज़ के विश्लेषण से अपनी कमज़ोरियाँ पहचानें और लगातार बेहतर बनें।",
     link: { label: "टेस्ट सीरीज़ देखें", href: "/test-series" },
+  },
+];
+
+/**
+ * Mini quiz on the hero's phone. Keep questions and options short so they fit
+ * the small screen; every fact here comes from an article in current-affairs.ts.
+ */
+export const heroQuiz: Omit<PracticeQuestion, "explanation">[] = [
+  {
+    question: "पंचायती राज को संवैधानिक दर्जा किस संशोधन से मिला?",
+    options: ["42वाँ संशोधन", "44वाँ संशोधन", "73वाँ संशोधन"],
+    answerIndex: 2,
+  },
+  {
+    question: "उत्तर प्रदेश में कुल कितने ज़िले हैं?",
+    options: ["70", "75", "80"],
+    answerIndex: 1,
+  },
+  {
+    question: "GST परिषद का प्रावधान किस अनुच्छेद में है?",
+    options: ["अनुच्छेद 279A", "अनुच्छेद 246A", "अनुच्छेद 243A"],
+    answerIndex: 0,
+  },
+  {
+    question: "चंद्रयान-3 चंद्रमा पर किसके निकट उतरा?",
+    options: ["उत्तरी ध्रुव", "भूमध्य रेखा", "दक्षिणी ध्रुव"],
+    answerIndex: 2,
   },
 ];

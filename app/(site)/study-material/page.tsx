@@ -23,7 +23,7 @@ export default function StudyMaterialPage() {
         title="व्यवस्थित अध्ययन सामग्री, एक ही जगह"
         description="NCERT सार से लेकर पिछले वर्षों के प्रश्न, सिलेबस, संक्षिप्त नोट्स और माइंड मैप्स तक — परीक्षा के अनुसार छाँटें और अपनी ज़रूरत की सामग्री खोजें।"
       />
-      <section className="container-page py-12 md:py-16" aria-label="अध्ययन सामग्री सूची">
+      <section className="container-page py-8 md:py-10" aria-label="अध्ययन सामग्री सूची">
         <DemoNote className="mb-8">
           यह सामग्री सूची नमूना है — PDF फ़ाइलें अभी अपलोड नहीं हुई हैं, इसलिए डाउनलोड बटन निष्क्रिय हैं। नई
           सामग्री की सूचना के लिए हमारे Telegram चैनल से जुड़ें।

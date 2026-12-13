@@ -73,7 +73,7 @@ export function CurrentAffairsSection() {
         </div>
 
         {/* Lead + analysis + quiz */}
-        <div className="grid gap-10 py-10 lg:grid-cols-12 lg:gap-0">
+        <div className="grid gap-10 py-8 lg:grid-cols-12 lg:gap-0">
           <article className="lg:col-span-6 lg:pr-10">
             <p className="text-xs font-bold text-saffron-700">
               {getCategoryLabel(lead.category)} · {lead.syllabusTag}

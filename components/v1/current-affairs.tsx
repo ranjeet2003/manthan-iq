@@ -13,7 +13,7 @@ const more = articles
 
 export function V1CurrentAffairs() {
   return (
-    <section className="bg-peach-50 py-20 lg:py-28">
+    <section className="bg-peach-50 py-12 lg:py-16">
       <div className="container-page">
         <Title
           title="मंथन दैनिक"

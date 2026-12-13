@@ -181,7 +181,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
         </div>
       </section>
 
-      <div className="container-page grid gap-10 pb-16 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
+      <div className="container-page grid gap-10 pb-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         {/* Main column */}
         <div className="min-w-0 pt-6 lg:pt-10">
           <nav
@@ -222,7 +222,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
             </dl>
           </section>
 
-          <section id="outcomes" className="scroll-mt-36 pt-14">
+          <section id="outcomes" className="scroll-mt-36 pt-10">
             <h2 className="font-display text-2xl font-bold text-navy-900">आप क्या सीखेंगे</h2>
             <ul className="mt-5 grid gap-3 rounded-card border border-line bg-surface p-6 sm:grid-cols-2">
               {course.outcomes.map((o) => (
@@ -236,7 +236,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
             </ul>
           </section>
 
-          <section id="curriculum" className="scroll-mt-36 pt-14">
+          <section id="curriculum" className="scroll-mt-36 pt-10">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <h2 className="font-display text-2xl font-bold text-navy-900">कोर्स पाठ्यक्रम</h2>
               <p className="text-sm text-muted">
@@ -274,7 +274,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
             </Accordion>
           </section>
 
-          <section id="faculty" className="scroll-mt-36 pt-14">
+          <section id="faculty" className="scroll-mt-36 pt-10">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="font-display text-2xl font-bold text-navy-900">फ़ैकल्टी</h2>
               <Badge variant="saffron" size="sm">
@@ -312,7 +312,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
             </ul>
           </section>
 
-          <section id="features" className="scroll-mt-36 pt-14">
+          <section id="features" className="scroll-mt-36 pt-10">
             <h2 className="font-display text-2xl font-bold text-navy-900">कोर्स की सुविधाएँ</h2>
             <ul className="mt-5 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
               {course.features.map((f) => (
@@ -329,7 +329,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
             </ul>
           </section>
 
-          <section id="faq" className="scroll-mt-36 pt-14">
+          <section id="faq" className="scroll-mt-36 pt-10">
             <h2 className="mb-5 font-display text-2xl font-bold text-navy-900">अक्सर पूछे जाने वाले प्रश्न</h2>
             <FaqList faqs={course.faqs} withSchema />
           </section>
@@ -399,7 +399,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/courses/[
       </div>
 
       {/* Related */}
-      <section className="border-t border-line bg-surface py-14 md:py-20" aria-labelledby="related-heading">
+      <section className="border-t border-line bg-surface py-10 md:py-12" aria-labelledby="related-heading">
         <div className="container-page">
           <h2 id="related-heading" className="font-display text-2xl font-bold text-navy-900 sm:text-[1.75rem]">
             इनसे भी जुड़ें

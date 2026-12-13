@@ -108,7 +108,7 @@ export default function CoursesPage() {
         </article>
       </section>
 
-      <section className="container-page py-12 md:py-16" aria-label="कोर्स सूची">
+      <section className="container-page py-8 md:py-10" aria-label="कोर्स सूची">
         <Suspense fallback={<CourseExplorer courses={summaries} />}>
           <CourseExplorer courses={summaries} syncUrl />
         </Suspense>

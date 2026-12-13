@@ -29,7 +29,7 @@ export function SiteFooter() {
 
       {/* App / community strip */}
       <div className="border-b border-white/10">
-        <div className="container-page flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="container-page flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="font-display text-xl font-bold text-white sm:text-2xl">
               पढ़ाई जारी रखें — कभी भी, कहीं भी
@@ -55,7 +55,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr_1.2fr]">
+      <div className="container-page grid gap-12 py-10 lg:grid-cols-[1.3fr_2fr_1.2fr]">
         <div>
           <Logo inverted showTagline />
           <p className="mt-5 max-w-sm text-[0.9375rem] leading-[1.85] text-white/60">

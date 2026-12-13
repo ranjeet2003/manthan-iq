@@ -13,7 +13,7 @@ export function LegalPage({ doc, path }: { doc: LegalDocument; path: string }) {
         title={doc.title}
         description={doc.summary}
       />
-      <div className="container-page grid gap-10 py-12 md:py-16 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+      <div className="container-page grid gap-10 py-8 md:py-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav aria-label="इस पेज पर" className="rounded-card border border-line bg-surface p-5">
             <p className="text-xs font-bold text-muted">इस पेज पर</p>

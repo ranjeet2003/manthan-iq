@@ -25,7 +25,7 @@ export default function LoginPage() {
   return (
     <section className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="bg-ruled absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="container-page py-10 sm:py-14">
+      <div className="container-page py-8 sm:py-10">
         <Breadcrumbs items={[{ label: "छात्र पोर्टल" }]} />
         <div className="mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-panel border border-line bg-surface shadow-lift lg:grid-cols-[1fr_1.05fr]">
           <div className="relative isolate overflow-hidden bg-navy-900 p-8 text-white sm:p-10">

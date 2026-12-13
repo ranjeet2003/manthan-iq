@@ -38,7 +38,7 @@ export default function ContactPage() {
         description="कोर्स चुनने में दुविधा हो, नामांकन से जुड़ा प्रश्न हो या तकनीकी समस्या — हमें बताइए, हमारी टीम आपकी मदद करेगी।"
       />
 
-      <div className="container-page grid gap-10 py-12 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div className="container-page grid gap-10 py-8 md:py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>
           <ul className="grid gap-3">
             {channels.map(({ icon: CIcon, label, value }) => (

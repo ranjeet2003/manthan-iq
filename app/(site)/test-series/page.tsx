@@ -44,7 +44,7 @@ export default function TestSeriesPage() {
         </ul>
       </PageHero>
 
-      <section className="container-page py-12 md:py-16" aria-label="टेस्ट सीरीज़ सूची">
+      <section className="container-page py-8 md:py-10" aria-label="टेस्ट सीरीज़ सूची">
         <Suspense fallback={<TestSeriesExplorer series={testSeries} />}>
           <TestSeriesExplorer series={testSeries} syncUrl />
         </Suspense>

@@ -115,7 +115,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & vision */}
-      <section className="pb-16 md:pb-24">
+      <section className="pb-10 md:pb-12">
         <div className="container-page grid gap-5 md:grid-cols-2">
           <Reveal className="h-full">
             <article className="h-full rounded-panel bg-navy-900 p-8 text-white sm:p-10">
@@ -222,7 +222,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="pt-16 md:pt-24">
+      <div className="pt-10 md:pt-12">
         <CtaBand />
       </div>
     </>

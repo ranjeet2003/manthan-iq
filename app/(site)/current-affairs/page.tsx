@@ -27,7 +27,7 @@ export default function CurrentAffairsPage() {
     <>
       {/* Masthead */}
       <section className="border-b border-line bg-surface">
-        <div className="container-page py-8 sm:py-10">
+        <div className="container-page py-6 sm:py-8">
           <Breadcrumbs items={[{ label: "करंट अफ़ेयर्स" }]} />
           <div className="rule-double mt-6 pt-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -54,7 +54,7 @@ export default function CurrentAffairsPage() {
         </div>
       </section>
 
-      <div className="container-page grid grid-cols-1 gap-12 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+      <div className="container-page grid grid-cols-1 gap-12 py-8 md:py-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         <section aria-label="लेख सूची">
           <Suspense fallback={<ArticleExplorer articles={summaries} categories={categories} />}>
             <ArticleExplorer articles={summaries} categories={categories} syncUrl />

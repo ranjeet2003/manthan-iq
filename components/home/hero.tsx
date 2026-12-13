@@ -17,7 +17,7 @@ export function Hero() {
         aria-hidden="true"
         className="bg-ruled absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_70%_at_30%_40%,black,transparent)]"
       />
-      <div className="container-page grid items-center gap-12 pt-10 pb-24 sm:pt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pt-16 lg:pb-32">
+      <div className="container-page grid items-center gap-12 pt-8 pb-20 sm:pt-10 lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pt-10 lg:pb-28">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-saffron-200 bg-saffron-50 py-1.5 pr-3.5 pl-2 text-sm font-semibold text-saffron-800">
             <span className="grid size-6 place-items-center rounded-full bg-saffron-500 text-navy-950">

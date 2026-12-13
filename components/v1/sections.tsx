@@ -7,9 +7,9 @@ import { reasons, steps } from "@/data/home";
 import { platformHighlights, siteConfig } from "@/data/site";
 import { testSeries, testSeriesTypes } from "@/data/test-series";
 import { testimonials } from "@/data/testimonials";
-import { videos } from "@/data/videos";
 import { Icon } from "@/components/shared/icon";
-import { cn } from "@/lib/utils";
+import { cn, formatDateHi } from "@/lib/utils";
+import { getLatestVideos, watchUrl } from "@/lib/youtube";
 import { OmrPicture, PaperBoat, PotOnRipples, Rope, Wave, WaveEdge } from "./art";
 import { CourseTickets } from "./course-tickets";
 import { ExamExplorer } from "./exam-explorer";
@@ -23,7 +23,7 @@ export function V1Exams() {
       .map(({ slug, title, mode }) => ({ slug, title, mode })),
   }));
   return (
-    <section id="exams" className="scroll-mt-20 pt-12 pb-20 lg:pt-16 lg:pb-28">
+    <section id="exams" className="scroll-mt-20 pt-8 pb-12 lg:pt-10 lg:pb-16">
       <div className="container-page">
         <Title
           title="अपनी परीक्षा चुनें, तैयारी की सही राह पाएँ"
@@ -49,7 +49,7 @@ export function V1Courses() {
   return (
     <section className="bg-sea-50">
       <WaveEdge flip className="text-white" />
-      <div className="container-page pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <div className="container-page pt-6 pb-12 lg:pt-8 lg:pb-16">
         <Title
           title="आपकी परीक्षा के लिए चुने हुए कोर्स"
           description="लाइव बैच में शिक्षकों के साथ पढ़ें या रिकॉर्डेड कोर्स से अपनी गति पर — हर कोर्स परीक्षा के नवीनतम पैटर्न के अनुरूप।"
@@ -85,7 +85,7 @@ function Reason({ reason }: { reason: (typeof reasons)[number] }) {
 
 export function V1Why() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-12 lg:py-16">
       <div className="container-page">
         <Title
           center
@@ -124,7 +124,7 @@ export function V1Why() {
 
 export function V1Tests() {
   return (
-    <section className="bg-sea-100 py-20 lg:py-28">
+    <section className="bg-sea-100 py-12 lg:py-16">
       <div className="container-page">
         <Title
           title="परीक्षा से पहले, परीक्षा जैसा अभ्यास"
@@ -171,7 +171,7 @@ export function V1Tests() {
 
 export function V1Steps() {
   return (
-    <section className="overflow-hidden bg-peach-100 py-20 lg:py-28">
+    <section className="overflow-hidden bg-peach-100 py-12 lg:py-16">
       <div className="container-page">
         <Title
           center
@@ -205,7 +205,7 @@ export function V1Steps() {
 
 export function V1Testimonials() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-12 lg:py-16">
       <div className="container-page">
         <Title title="तैयारी के सफ़र की कुछ झलकियाँ" />
         <p className="mt-5 flex max-w-4xl items-start gap-3 rounded-2xl bg-peach-100 px-5 py-4 text-base leading-[1.6] text-sea-900">
@@ -251,11 +251,12 @@ export function V1Testimonials() {
 
 const screens = ["bg-coral-600", "bg-sea-600", "bg-sea-700", "bg-coral-700", "bg-sea-600"];
 
-export function V1Videos() {
+export async function V1Videos() {
+  const videos = (await getLatestVideos()).slice(0, 5);
   return (
     <section className="bg-sea-900">
       <WaveEdge flip className="text-white" />
-      <div className="container-page pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <div className="container-page pt-6 pb-12 lg:pt-8 lg:pb-16">
         <Title
           light
           title={`${platformHighlights[0].value} विद्यार्थियों की लर्निंग कम्युनिटी से जुड़ें`}
@@ -272,7 +273,7 @@ export function V1Videos() {
           {videos.map((v, i) => (
             <li key={v.id} className="w-[270px] shrink-0 snap-start xl:w-auto">
               <a
-                href={siteConfig.social.youtube}
+                href={watchUrl(v.id)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative block h-full text-white"
@@ -289,7 +290,7 @@ export function V1Videos() {
                   />
                   <span className="relative text-[1.625rem] leading-[1.2] font-extrabold text-balance">{v.topic}</span>
                   <span className="relative flex items-center justify-between">
-                    <span className="rounded-full bg-sea-950/55 px-3 py-1.5 text-sm leading-none font-semibold">{v.duration}</span>
+                    <span className="rounded-full bg-sea-950/55 px-3 py-1.5 text-sm leading-none font-semibold">{formatDateHi(v.date, false)}</span>
                     <span className="grid size-12 place-items-center rounded-full bg-white text-coral-600 transition-transform group-hover:scale-110 motion-reduce:transition-none">
                       <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
                     </span>
@@ -304,7 +305,7 @@ export function V1Videos() {
           ))}
         </ul>
         <p className="mt-6 text-[0.9375rem] leading-[1.6] text-sea-200">
-          वीडियो शीर्षक व थंबनेल नमूना हैं; सभी लिंक Manthan IQ के आधिकारिक YouTube चैनल पर खुलते हैं।
+          सभी वीडियो Manthan IQ के आधिकारिक YouTube चैनल पर खुलते हैं।
         </p>
       </div>
     </section>
@@ -314,7 +315,7 @@ export function V1Videos() {
 export function V1Faq() {
   const half = Math.ceil(faqs.length / 2);
   return (
-    <section id="faq" className="scroll-mt-20 py-20 lg:py-28">
+    <section id="faq" className="scroll-mt-20 py-12 lg:py-16">
       <div className="container-page">
         <Title
           center
@@ -365,7 +366,7 @@ export function V1Closing() {
         <Wave className="h-[94px] text-sea-600 lg:h-[115px]" rise={84} seconds={26} />
         <Wave className="h-[52px] text-sea-950 lg:h-[64px]" rise={70} seconds={20} crest={false} />
       </div>
-      <div className="container-page flex flex-col items-center pt-20 pb-[270px] text-center lg:pt-28 lg:pb-[340px]">
+      <div className="container-page flex flex-col items-center pt-12 pb-[270px] text-center lg:pt-16 lg:pb-[340px]">
         <h2 className="max-w-[16em] text-[2.25rem] leading-[1.2] font-extrabold text-balance text-sea-900 sm:text-[3.25rem] lg:text-[4rem]">
           अपनी परीक्षा चुनें, आज से तैयारी शुरू करें
         </h2>

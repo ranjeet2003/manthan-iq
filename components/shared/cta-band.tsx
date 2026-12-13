@@ -10,9 +10,9 @@ export function CtaBand({
   description?: string;
 }) {
   return (
-    <section className="pb-16 md:pb-24">
+    <section className="pb-10 md:pb-12">
       <div className="container-page">
-        <div className="relative isolate overflow-hidden rounded-panel bg-navy-900 px-6 py-12 sm:px-12 sm:py-14">
+        <div className="relative isolate overflow-hidden rounded-panel bg-navy-900 px-6 py-10 sm:px-12 sm:py-11">
           <svg
             aria-hidden="true"
             className="absolute -top-10 -right-10 -z-10 h-[360px] w-auto text-white/[0.06]"

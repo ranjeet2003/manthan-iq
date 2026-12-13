@@ -17,7 +17,7 @@ const books = [
 
 export function V1Library() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-12 lg:py-16">
       <div className="container-page grid items-center gap-x-16 gap-y-12 lg:grid-cols-[5fr_7fr]">
         <div>
           <Title

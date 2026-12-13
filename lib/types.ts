@@ -254,12 +254,13 @@ export interface Testimonial {
 }
 
 export interface Video {
+  /** YouTube video ID */
   id: string;
-  title: string;
-  duration: string;
+  /** First part of the YouTube title, usually the exam */
   topic: string;
-  theme: ThumbTheme;
-  icon: IconKey;
+  title: string;
+  /** ISO date of publication */
+  date: string;
 }
 
 export interface NavLink {

@@ -44,7 +44,7 @@ export function PageHero({
           />
         ))}
       </svg>
-      <div className="container-page py-10 sm:py-14">
+      <div className="container-page py-7 sm:py-10">
         <Breadcrumbs items={breadcrumbs} />
         <div
           className={cn(

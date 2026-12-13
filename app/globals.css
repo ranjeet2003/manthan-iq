@@ -301,11 +301,11 @@
   }
 
   .section {
-    padding-block: 4rem;
+    padding-block: 2.5rem;
   }
   @media (min-width: 768px) {
     .section {
-      padding-block: 5.5rem;
+      padding-block: 3rem;
     }
   }
 

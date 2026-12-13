@@ -73,7 +73,7 @@ export default async function ArticlePage({ params }: PageProps<"/current-affair
 
       <article>
         <header className="border-b border-line bg-surface">
-          <div className="container-page py-8 sm:py-12">
+          <div className="container-page py-6 sm:py-8">
             <Breadcrumbs
               items={[
                 { label: "करंट अफ़ेयर्स", href: "/current-affairs" },
@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }: PageProps<"/current-affair
           </div>
         </header>
 
-        <div className="container-page grid gap-12 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+        <div className="container-page grid gap-12 py-8 md:py-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
           <div className="min-w-0">
             {/* Key points */}
             <section aria-labelledby="key-points" className="rounded-card border border-saffron-200 bg-saffron-50/70 p-6">
@@ -234,7 +234,7 @@ export default async function ArticlePage({ params }: PageProps<"/current-affair
       </article>
 
       {related.length > 0 && (
-        <section className="border-t border-line bg-surface py-12 md:py-16" aria-labelledby="related-articles">
+        <section className="border-t border-line bg-surface py-10 md:py-12" aria-labelledby="related-articles">
           <div className="container-page">
             <h2 id="related-articles" className="font-display text-2xl font-bold text-navy-900">
               संबंधित लेख

@@ -60,12 +60,12 @@ export default function HomePage() {
       <ExamCategories />
       <FeaturedCourses />
       <WhyChoose />
+      <VideoLearning />
       <CurrentAffairsSection />
       <TestSeriesSection />
       <FreeResources />
       <LearningProcess />
       <Testimonials />
-      <VideoLearning />
       <FaqSection />
       <CtaBand />
     </>
