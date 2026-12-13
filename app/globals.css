@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Manthan IQ — design tokens
+   Navy = authority & trust · Saffron = insight & warmth · Paper = calm
+   ------------------------------------------------------------------ */
+@theme {
+  /* Brand */
+  --color-navy-950: #0b1a2c;
+  --color-navy-900: #142b45;
+  --color-navy-800: #203d5c;
+  --color-navy-700: #2c4f74;
+  --color-navy-600: #3e6491;
+  --color-navy-200: #c9d5e3;
+  --color-navy-100: #e5ebf2;
+  --color-navy-50: #f1f4f8;
+
+  --color-saffron-800: #7d4f0e;
+  --color-saffron-700: #9a6212;
+  --color-saffron-600: #b97d22;
+  --color-saffron-500: #d99a36;
+  --color-saffron-400: #e6b467;
+  --color-saffron-200: #f2dcb5;
+  --color-saffron-100: #f8ecd6;
+  --color-saffron-50: #fcf6eb;
+
+  /* /v1 theme: the sea of the manthan story at sunrise */
+  --color-sea-950: #04262b;
+  --color-sea-900: #073b42;
+  --color-sea-700: #0a5c64;
+  --color-sea-600: #0b7480;
+  --color-sea-400: #2fb4b3;
+  --color-sea-200: #a5dfdb;
+  --color-sea-100: #d3f0ed;
+  --color-sea-50: #ecf9f7;
+  --color-coral-700: #b82213;
+  --color-coral-600: #d92d1b;
+  --color-coral-400: #ff8466;
+  --color-peach-200: #ffd5bf;
+  --color-peach-100: #ffe6d9;
+  --color-peach-50: #fff5ef;
+  --color-gold: #ffc044;
+
+  /* Neutrals */
+  --color-paper: #f8f7f3;
+  --color-paper-deep: #f1efe8;
+  --color-surface: #ffffff;
+  --color-ink: #202a35;
+  --color-muted: #5d6979;
+  --color-faint: #8a95a3;
+  --color-line: #e7e9ec;
+  --color-line-strong: #d6dae0;
+
+  /* Feedback */
+  --color-success: #2f7a55;
+  --color-success-soft: #e8f3ed;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  /* Thumbnail / category accent palette (muted, academic) */
+  --color-teal-deep: #1d5560;
+  --color-maroon-deep: #6e2b33;
+  --color-forest-deep: #2d5a43;
+  --color-indigo-deep: #33407a;
+  --color-plum-deep: #5a3360;
+  --color-ochre-deep: #8a5a14;
+  --color-slate-deep: #3b4756;
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), var(--font-devanagari), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: var(--font-devanagari-serif), var(--font-devanagari), Georgia,
+    serif;
+  --font-hindi: var(--font-devanagari), var(--font-jakarta), sans-serif;
+
+  /* Site header height: h-header, top-header */
+  --spacing-header: 60px;
+
+  /* Radii */
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --radius-panel: 16px;
+
+  /* Shadows — kept very soft */
+  --shadow-soft: 0 1px 2px rgb(20 43 69 / 0.04), 0 2px 8px rgb(20 43 69 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(20 43 69 / 0.04), 0 12px 32px -8px rgb(20 43 69 / 0.12);
+  --shadow-float: 0 8px 28px -6px rgb(11 26 44 / 0.18);
+
+  /* Motion */
+  --animate-float-slow: float 7s ease-in-out infinite;
+  --animate-float-slower: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* /v1 sea: waves are two identical halves, so -50% loops seamlessly */
+@keyframes wave-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes churn {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Devanagari needs extra vertical room for matras */
+  :lang(hi) {
+    line-height: 1.7;
+  }
+
+  /* No colour here: an element rule would beat an inherited text-white on dark
+     surfaces. Headings set their colour with utilities or inherit it. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-saffron-200);
+    color: var(--color-navy-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reusable patterns
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Frame for /v1: re-points the shared text and line tokens */
+  .theme-v1 {
+    --color-ink: #0b2a2e;
+    --color-muted: #48666a;
+    --color-line: #d3e5e3;
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-anek), var(--font-devanagari), sans-serif;
+  }
+  .theme-v1 :focus-visible {
+    outline: 3px solid var(--color-coral-400);
+  }
+  /* Inline text follows its heading, not the taller :lang(hi) default */
+  .theme-v1 :is(a, span, strong, s) {
+    line-height: inherit;
+  }
+  /* Anek sits high in its line box: nudge labels to the middle of pills */
+  .theme-v1 .optical {
+    padding-top: 0.28em;
+  }
+  .theme-v1 .optical > :is(svg, .optical-skip) {
+    translate: 0 -0.14em;
+  }
+  /* Swipeable on phones, a normal grid from md up */
+  .swipe-row {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -20px;
+    padding: 8px 20px 36px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .swipe-row > * {
+    position: relative;
+    width: min(84%, 340px);
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 768px) {
+    .swipe-row {
+      display: grid;
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .swipe-row > * {
+      width: auto;
+    }
+  }
+  .theme-v1 ::selection {
+    background-color: var(--color-sea-200);
+    color: var(--color-sea-950);
+  }
+
+  /* Full-width page container with a fixed 20px gutter on each side */
+  .container-page {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 5.5rem;
+    }
+  }
+
+  /* Fine ruled background used in hero & page headers */
+  .bg-ruled {
+    background-image: linear-gradient(
+        to right,
+        rgb(20 43 69 / 0.045) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgb(20 43 69 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Editorial double rule (newspaper masthead) */
+  .rule-double {
+    border-top: 3px double var(--color-navy-900);
+  }
+
+  /* Long-form article typography */
+  .prose-hindi {
+    font-family: var(--font-hindi);
+    font-size: 1.0625rem;
+    line-height: 1.9;
+    color: #2a3542;
+  }
+  .prose-hindi p + p {
+    margin-top: 1.1em;
+  }
+  .prose-hindi h2 {
+    color: var(--color-navy-900);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-top: 2.2em;
+    margin-bottom: 0.7em;
+  }
+  .prose-hindi ul {
+    margin-top: 1em;
+    display: grid;
+    gap: 0.55em;
+  }
+  .prose-hindi li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+  .prose-hindi li::before {
+    content: "";
+    position: absolute;
+    left: 0.15em;
+    top: 0.78em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 2px;
+    background: var(--color-saffron-500);
+    transform: rotate(45deg);
+  }
+
+  .legal-content h2 {
+    color: var(--color-navy-900);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 0.6rem;
+    scroll-margin-top: 110px;
+  }
+  .legal-content p,
+  .legal-content li {
+    color: #3a4552;
+    line-height: 1.85;
+  }
+  .legal-content ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .legal-content p + p {
+    margin-top: 0.75rem;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
